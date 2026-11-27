@@ -1,1 +1,1 @@
-"""R57 broader CPU-only R0 temporal validation."""
+"""R57 observed-prefix coverage experiment."""

@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from kairo_r24.question_path import ask_path, Questioner
+from kairo_r24.question_path import ask_path, Questioner, _plan
 
 
 ADAPTER = '''
@@ -28,6 +28,37 @@ PROTOCOL = {
 
 
 class QuestionPathTests(unittest.TestCase):
+    def test_oversized_numeric_repeat_count_abstains(self):
+        question = f"flip {'9' * 5000} times then read"
+        self.assertEqual(_plan(question, ("flip", "read")), [])
+
+    def test_composed_question_abstains_when_repeat_count_is_out_of_range(self):
+        for repeat in ("0", "9", "-1", "1.5"):
+            with self.subTest(repeat=repeat):
+                question = f"flip the switch {repeat} times then what is its current state?"
+                self.assertEqual(_plan(question, ("flip_switch", "inspect_state")), [])
+
+    def test_invalid_repeat_count_abstains_with_explicit_action_names(self):
+        self.assertEqual(_plan("flip -1 times then read", ("flip", "read")), [])
+
+    def test_unicode_minus_repeat_count_abstains(self):
+        minus_one = f"{chr(0x2212)}1"
+        question = f"flip the switch {minus_one} times then what is its current state?"
+        self.assertEqual(_plan(question, ("flip_switch", "inspect_state")), [])
+
+    def test_ambiguous_multiple_numeric_repeat_counts_abstain(self):
+        self.assertEqual(
+            _plan("flip 2 times then read 9 times", ("flip", "read")),
+            [],
+        )
+
+    def test_composed_question_preserves_supported_repeat_count(self):
+        question = "flip the switch 2 times then what is its current state?"
+        self.assertEqual(
+            _plan(question, ("flip_switch", "inspect_state")),
+            ["flip_switch", "flip_switch", "inspect_state"],
+        )
+
     def test_question_returns_observed_answer_and_trace(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "adapter.py"

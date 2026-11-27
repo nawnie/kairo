@@ -14,6 +14,8 @@ from kairo_r44.backprop import TraceHead
 
 from .structured import PatternHead
 
+TRAINING_EPOCHS = 12
+
 
 DONOR = [
     ([], "start"), (["a"], "new"), (["a", "a"], "repeat"),
@@ -32,9 +34,9 @@ def accuracy(head, rows):
 def run():
     started = time.perf_counter()
     raw = TraceHead(["a", "b", "c", "d"], history=3, hidden_size=8, seed=5401)
-    raw_losses = raw.fit(DONOR, epochs=8, learning_rate=0.08)
+    raw_losses = raw.fit(DONOR, epochs=TRAINING_EPOCHS, learning_rate=0.08)
     structured = PatternHead(history=3, hidden_size=8, seed=5401)
-    structured_losses = structured.fit(DONOR, epochs=8, learning_rate=0.08)
+    structured_losses = structured.fit(DONOR, epochs=TRAINING_EPOCHS, learning_rate=0.08)
     random_scores = []
     labels = ("new", "repeat", "start")
     for seed in range(25):

@@ -47,7 +47,10 @@ class MLP:
                 hidden, probabilities = self._forward(values)
                 loss -= math.log(max(probabilities[label], 1e-12))
                 delta2 = list(probabilities); delta2[label] -= 1.0
-                delta1 = [hidden_index * (1.0 - hidden_index * hidden_index) * sum(delta2[out] * self.w2[out][hidden_index] for out in range(self.output_size)) for hidden_index in range(self.hidden_size)]
+                # tanh'(z) = 1 - tanh(z)^2. Do not multiply by the
+                # activation again; that would distort the backpropagated
+                # gradient and can prevent the small head from learning.
+                delta1 = [(1.0 - hidden[hidden_index] * hidden[hidden_index]) * sum(delta2[out] * self.w2[out][hidden_index] for out in range(self.output_size)) for hidden_index in range(self.hidden_size)]
                 for out in range(self.output_size):
                     for hidden_index in range(self.hidden_size): self.w2[out][hidden_index] -= learning_rate * delta2[out] * hidden[hidden_index]
                     self.b2[out] -= learning_rate * delta2[out]

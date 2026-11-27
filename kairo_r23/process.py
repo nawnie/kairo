@@ -14,7 +14,17 @@ def child(root,out,boot,host,entry):
         'kairo_r18':['__init__.py','feedback.py'],'kairo_r19':['__init__.py','client.py'],
         'kairo_r20':['__init__.py','client.py'],'kairo_r21':['__init__.py','client.py','evidence.py'],
         'kairo_r22':['__init__.py','evidence.py','memory_client.py','file_client.py'],'kairo_r23':['__init__.py','client.py','challenges.py'],
-        'kairo_r44':['__init__.py','backprop.py','structured.py','client.py']}
+        'kairo_r44':['__init__.py','backprop.py','structured.py','client.py'],
+        'kairo_r0':['__init__.py','temporal.py'],'kairo_n2':['__init__.py','yield_head.py'],
+        'kairo_r81':['__init__.py','client.py'],
+        'kairo_r83':['__init__.py','client.py'],
+        'kairo_r84':['__init__.py','client.py'],
+        'kairo_r85':['__init__.py','client.py'],
+        'kairo_r86':['__init__.py','client.py'],
+        'kairo_r87':['__init__.py','client.py'],
+        'kairo_r88':['__init__.py','client.py'],
+        'kairo_r89':['__init__.py','client.py'],
+        'kairo_r90':['__init__.py','client.py']}
     result=None;out.mkdir(parents=True,exist_ok=False)
     with tempfile.TemporaryDirectory(prefix='kairo_r23_agent_') as directory:
         working=Path(directory);copied=[]

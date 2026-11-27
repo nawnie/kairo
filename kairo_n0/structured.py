@@ -51,3 +51,6 @@ class PatternHead:
         probabilities = self.network.probabilities(self.encode(word))
         index = max(range(len(probabilities)), key=probabilities.__getitem__)
         return {"label": self.labels[index], "confidence": probabilities[index]}
+
+    def challenge_score(self, word):
+        return 1.0 - self.predict(word)["confidence"]

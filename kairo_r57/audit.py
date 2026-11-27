@@ -1,14 +1,20 @@
 import json
 from pathlib import Path
+from kairo_r43.audit import product, replay, exact_model
 
+ROOT = Path(__file__).resolve().parents[1]; RESULTS = ROOT / "results" / "r57b"; DATA = ROOT / "datasets" / "r57"
+POLICIES = ("frontierpool_random", "frontierpool_backprop", "frontierpool_structured")
 
 def main():
-    value = json.loads(Path("verification/R57_R0.json").read_text()); rows = value["rows"]
-    assert len(rows) == value["case_count"] == 25
-    assert all(row["r0_mae"] == row["reload_mae"] for row in rows)
-    assert all(row["peak_python_bytes"] > 0 and row["elapsed_seconds"] >= 0 for row in rows)
-    print(json.dumps({"audit": "R57-R0", "rows": len(rows), "reload_exact": True, "resource_receipts": True}))
+    cases = json.loads((DATA / "private_cases.json").read_text()); rows = []
+    for policy in POLICIES:
+        summary = json.loads((RESULTS / policy / "SUMMARY.json").read_text())
+        for case in cases:
+            directory = RESULTS / policy / case["id"]; target, states = product(case)
+            retained = json.loads((directory / "RETAINED.json").read_text()); artifact = json.loads((directory / "ARTIFACTS" / "state.json").read_text()); events = json.loads((directory / "EVENTS.json").read_text())
+            task = next(row for row in summary["tasks"] if row["case"] == case["id"])
+            rows.append({"policy": policy, "case": case["id"], "queries": task["queries"], "challenge_queries": task["challenge_queries"], "mismatches": task["mismatches"], "artifact": artifact == case["final_expected"], "exact": exact_model(retained.get("model"), target), "replay": replay(case, events), "target_states": states})
+    report = {"experiment": "R57", "tasks": rows, "task_count": len(rows), "artifacts": sum(row["artifact"] for row in rows), "exact": sum(row["exact"] for row in rows), "replays": sum(row["replay"] for row in rows), "goal_achieved": False}
+    out = ROOT / "verification" / "R57_AUDIT.json"; out.write_text(json.dumps(report, indent=2) + "\n"); print(json.dumps({"report": str(out), "tasks": len(rows), "artifacts": report["artifacts"], "exact": report["exact"], "replays": report["replays"]}))
 
-
-if __name__ == "__main__":
-    main()
+if __name__ == "__main__": main()

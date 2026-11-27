@@ -16,7 +16,27 @@ from .source_path import capability, dependencies, entrypoints, execution_flow, 
 
 
 def _plan(question, alphabet):
-    words = re.findall(r"[a-zA-Z_][a-zA-Z0-9_-]*", question.lower())
+    lowered_question = question.lower()
+    if re.search(r"−\s*(?:\d+(?:\.\d+)?|\.\d+)\s+times?\b", lowered_question):
+        return []
+    numeric_repeats = re.findall(
+        r"(?<![\w.+-])([+-]?(?:\d+(?:\.\d+)?|\.\d+))\s+times?\b",
+        lowered_question,
+    )
+    numeric_count = None
+    if len(numeric_repeats) > 1:
+        return []
+    if numeric_repeats:
+        count_text = numeric_repeats[0]
+        if not re.fullmatch(r"\+?\d+", count_text):
+            return []
+        try:
+            numeric_count = int(count_text)
+        except ValueError:
+            return []
+        if not 1 <= numeric_count <= 8:
+            return []
+    words = re.findall(r"[a-zA-Z_][a-zA-Z0-9_-]*", lowered_question)
     normalized = {action.lower(): action for action in alphabet}
     explicit = [normalized[word] for word in words if word in normalized]
     if explicit:
@@ -50,9 +70,8 @@ def _plan(question, alphabet):
             for word, value in number_words.items():
                 if word in question_words:
                     count = value
-            numeric = re.search(r"\b(\d+)\s+times?\b", question.lower())
-            if numeric:
-                count = int(numeric.group(1))
+            if numeric_count is not None:
+                count = numeric_count
             if 1 <= count <= 8:
                 return [change[0]] * count + [observe[0]]
     best = max(score for score, _ in candidates)

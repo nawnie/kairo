@@ -1,0 +1,8 @@
+"""Independent scorer for G3 mechanism-variation transfer."""
+import json,os,sys
+from pathlib import Path
+ROOT=Path(__file__).resolve().parent; RUN=ROOT/"results"/"g3_mechanism_variation"; BASE="competent_replay_reacquisition"
+def main():
+    d=json.loads((RUN/"PUBLIC_METRICS.json").read_text()); p=json.loads((RUN/"CAUSE_KEY.private.json").read_text()); key={x["case"]:set(x["cause"] if isinstance(x["cause"],list) else [x["cause"]]) for x in p}; l=json.loads((RUN/"LEARNER_PUBLIC.json").read_text()); rows=[{"case":x["case"],"match":set(x["diagnosis"] if isinstance(x["diagnosis"],list) else [x["diagnosis"]])==key[x["case"]],"diagnosis":x["diagnosis"],"expected":sorted(key[x["case"]])} for x in l["predictions"]]; activity={c:sum(x["rows"][c]!=x["rows"][BASE] for x in d["rows"]) for c in ("growth_disabled","updater_disabled","random_memory_matched","transformation_reuse_disabled")}; sig=[x["binding_side_signature"] for x in p]; matches=sum(x["match"] for x in rows); out={"schema":"kairo.g3.mechanism.audit.v1","heldout_cases":len(rows),"matches":matches,"accuracy":matches/len(rows),"rows":rows,"unique_binding_side_pairs":len(sig)==len(set(sig)),"all_controls_non_inert":all(v>0 for v in activity.values()),"control_changed_rows":activity,"learner_private_key_loaded":l.get("private_key_loaded"),"private_key_used_only_for_scoring":True,"promotion_eligible":False,"auditor_process":{"pid":os.getpid(),"python":sys.version.split()[0]}}
+    (ROOT/"verification"/"AUDIT_G3_MECHANISM.json").write_text(json.dumps(out,indent=2)+"\n"); print(json.dumps({k:out[k] for k in ("heldout_cases","matches","accuracy","unique_binding_side_pairs","all_controls_non_inert","promotion_eligible")},sort_keys=True))
+if __name__=="__main__": main()

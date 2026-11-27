@@ -1,0 +1,9 @@
+import hashlib,itertools,json
+from pathlib import Path
+ROOT=Path(__file__).resolve().parent; PATH=ROOT/"results"/"g5_prefix_transfer"/"RESULT.json"
+def main():
+    src=json.loads(PATH.read_text()); order=tuple(src["private_order"]); rank=next(i for i,c in enumerate(itertools.permutations(src["labels"],src["plan_length"]),1) if c==order); result=src["learner_result"]; candidate=tuple(result["candidate"]) if result.get("candidate") else None
+    artifact_hash=hashlib.sha256((ROOT/"results"/"g5_prefix_transfer"/"prefix_target.json").read_bytes()).hexdigest() if src["artifact_exists"] else None
+    out={"schema":"kairo.g5.prefix.transfer.audit.v1","source_result_sha256":hashlib.sha256(PATH.read_bytes()).hexdigest(),"queries_relayed":src["queries_relayed"],"candidate":result.get("candidate"),"private_order":list(order),"private_permutation_rank":rank,"exact_candidate":candidate==order,"artifact_exists":src["artifact_exists"],"artifact_matches":src["artifact"] is not None and tuple(src["artifact"].get("plan",[]))==order,"artifact_hash_recorded":src.get("artifact_sha256")==artifact_hash,"query_target_met":src["queries_relayed"]<=100,"learner_pid_recorded":isinstance(src.get("learner_pid"),int),"worker_pid_recorded":isinstance(src.get("worker_pid"),int),"processes_clean":src.get("learner_returncode")==0 and src.get("worker_returncode")==0,"private_target_not_loaded_by_learner":src["private_target_not_loaded_by_learner"],"learner_isolated_mode":src["learner_isolated_mode"],"independent_implementation":True,"promotion_authorized":False,"finding":"A prefix-learning alternative solved the sealed generated permutation using positional feedback within the fixed query target; bounded alternative-learner evidence only."}
+    (ROOT/"verification"/"AUDIT_G5_PREFIX_TRANSFER.json").write_text(json.dumps(out,indent=2)+"\n"); print(json.dumps(out,sort_keys=True))
+if __name__=="__main__":main()

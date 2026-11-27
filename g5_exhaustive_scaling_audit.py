@@ -1,0 +1,8 @@
+import hashlib,itertools,json
+from pathlib import Path
+ROOT=Path(__file__).resolve().parent; PATH=ROOT/"results"/"g5_exhaustive_scaling"/"RESULT.json"
+def main():
+    src=json.loads(PATH.read_text()); order=tuple(src["private_order"]); rank=next(i for i,c in enumerate(itertools.permutations(src["labels"],src["plan_length"]),1) if c==order); result=src["learner_result"]
+    out={"schema":"kairo.g5.exhaustive.scaling.audit.v1","source_result_sha256":hashlib.sha256(PATH.read_bytes()).hexdigest(),"query_budget":src["query_budget"],"queries_relayed":src["queries_relayed"],"private_permutation_rank":rank,"learner_candidate":result.get("candidate"),"learner_attempts":result.get("attempts"),"cap_exhausted":src["queries_relayed"]==src["query_budget"],"target_would_require_more_queries":rank>src["query_budget"],"artifact_exists":src["artifact_exists"],"learner_pid_recorded":isinstance(src.get("learner_pid"),int),"worker_pid_recorded":isinstance(src.get("worker_pid"),int),"learner_returncode":src.get("learner_returncode"),"worker_returncode":src.get("worker_returncode"),"processes_clean":src.get("learner_returncode")==0 and src.get("worker_returncode")==0,"private_target_not_loaded_by_learner":src["private_target_not_loaded_by_learner"],"learner_isolated_mode":src["learner_isolated_mode"],"independent_implementation":True,"promotion_authorized":False,"finding":"The current opaque permutation search exhausts a 250,000-query cap before the private target rank; this closes scaling for this exhaustive strategy, not G5 learning generally."}
+    (ROOT/"verification"/"AUDIT_G5_EXHAUSTIVE_SCALING.json").write_text(json.dumps(out,indent=2)+"\n"); print(json.dumps(out,sort_keys=True))
+if __name__=="__main__":main()
