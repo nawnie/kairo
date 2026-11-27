@@ -7,6 +7,22 @@ from pathlib import Path
 
 
 class AskCliTests(unittest.TestCase):
+    def test_readme_example_cites_the_class_definition(self):
+        root = Path(__file__).resolve().parent
+        completed = subprocess.run(
+            [sys.executable, "-S", "-m", "kairo_r24.ask", "kairo_r24",
+             "where is the class Questioner defined?"],
+            cwd=root, text=True, capture_output=True, check=True,
+        )
+        result = json.loads(completed.stdout)
+        self.assertEqual(result["status"], "answered")
+        evidence = result["evidence"][0]
+        source = root / "kairo_r24" / "question_path.py"
+        self.assertEqual(Path(evidence["path"]).resolve(), source)
+        lines = source.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(evidence["line"], lines.index("class Questioner:") + 1)
+        self.assertEqual(evidence["text"], "class Questioner")
+
     def test_interactive_cli_uses_only_one_supplied_path(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

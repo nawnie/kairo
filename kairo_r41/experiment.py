@@ -11,9 +11,6 @@ import random
 import sqlite3
 import subprocess
 
-from kairo_r24.benchmark import run
-
-
 ROOT = Path(__file__).resolve().parents[1]
 POLICIES = ('cold', 'retain', 'random_challenges', 'plan_challenges')
 LANES = {'r40_depth1': POLICIES, 'r40_depth2': POLICIES,
@@ -106,6 +103,8 @@ def check_freeze():
 
 
 def execute(lane, policy, replica):
+    from kairo_r24.benchmark import run
+
     assert policy in LANES[lane] and replica in ('primary', 'repro')
     check_freeze()
     output = ROOT / 'results/r41' / replica / lane / policy

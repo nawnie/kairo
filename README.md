@@ -4,7 +4,7 @@ Kairo learns how a program behaves by resetting it, choosing actions, and observ
 
 ## System resources
 
-**Tested configuration.** The R24 examples below ran on Windows 11 with 64-bit CPython 3.12.10, an Intel Core i5-13600KF and 32 GiB of installed RAM. The full tested source snapshot contains 3.17 MiB of tracked files. Allow additional disk space for Python, Git history, and the program being inspected. The minimum RAM and CPU requirements have not been established.
+**Tested configuration.** The resource measurements below used the [research snapshot](https://github.com/nawnie/kairo/tree/f9f5efbf331c58934f5556a3f1941cee449b3347) and ran on Windows 11 with 64-bit CPython 3.12.10, an Intel Core i5-13600KF and 32 GiB of installed RAM. The full tested source snapshot contains 3.17 MiB of tracked files. Allow additional disk space for Python, Git history, and the program being inspected. The minimum RAM and CPU requirements have not been established.
 
 | Workload | Elapsed | Total CPU time | CLI peak resident memory | Process tree peak private commit |
 | --- | ---: | ---: | ---: | ---: |
@@ -19,16 +19,15 @@ Each cell is the median of seven fresh process launches after one warmup. Both l
 
 ## Try a source question
 
-Use the research snapshot for the runnable CLI. The default branch contains the public reports and a partial code export. Its R24 entry point imports a learner package that is included in the snapshot.
+With Git and Python 3.12 installed, run these commands in PowerShell. The default branch includes the CLI and its learner dependencies.
 
 ~~~powershell
 git clone https://github.com/nawnie/kairo.git
-git -C kairo worktree add --detach ../kairo-r24 f9f5efbf331c58934f5556a3f1941cee449b3347
-cd kairo-r24
+cd kairo
 py -3.12 -m kairo_r24.ask .\kairo_r24 "where is the class Questioner defined?"
 ~~~
 
-On this revision the answer names `question_path.py`, line 82, and returns `class Questioner` as evidence. Add `--interactive` to ask more questions about the same path. A directory is inspected as source. To learn behavior, supply a trusted executable adapter that accepts `describe`, `reset`, and `step` requests. Kairo runs that adapter as a child process and can reuse its learned model across interactive questions. [Adapter protocol](https://github.com/nawnie/kairo/blob/f9f5efbf331c58934f5556a3f1941cee449b3347/kairo_r24/path_program.py) · [Snapshot scope](https://github.com/nawnie/kairo/blob/f9f5efbf331c58934f5556a3f1941cee449b3347/SOURCE_SNAPSHOT_2026-11-26.md)
+The answer cites the `class Questioner` declaration in `kairo_r24/question_path.py` with its line number. Add `--interactive` to ask more questions about the same path. A directory is inspected as source. To learn behavior, supply a trusted executable adapter that accepts `describe`, `reset`, and `step` requests. Kairo runs that adapter as a child process and can reuse its learned model across interactive questions. [Adapter protocol](kairo_r24/path_program.py)
 
 ## What Kairo learned in controlled evaluations
 
@@ -45,15 +44,15 @@ Two further results show where the approach saves work and where a baseline does
 
 ## Tests and reproduction
 
-On the same snapshot, **90 self-contained R24 tests passed** across the CLI, program adapter, path learning, source questions, and knowledge modules. To repeat them, run this from the `kairo-r24` directory created above.
+From the `kairo` directory, run the default branch’s R24 tests for source questions, the CLI, and adapter learning. All 59 passed on Windows with Python 3.12.10.
 
 ~~~powershell
-py -3.12 -m unittest -q tests_r24_ask tests_r24_path_program tests_r24_path_learn tests_r24_source_path tests_r24_question_path tests_r24_knowledge tests_r24_knowledge_skill
+py -3.12 -m unittest discover -s . -p "tests_r24_*.py" -q
 ~~~
 
-The broader R24 discovery command also collected an embedding evaluation whose JSON specification is absent from the public snapshot. Its four methods could not run. In R23, six of twelve tests passed and six errored on missing fixtures. These are packaging gaps in the public reproduction. The historical evaluation results above come from the archived records.
+Across the full default-branch suite, 86 test methods passed. The R43 audit needs a private case file to start four methods. The R62 replay test needs nine recorded case directories. The research snapshot has separate R23 and embedding evaluations with additional fixture requirements. [Exact tests, missing files, and reproduction commands](docs/benchmarks/checks.md#default-branch-tests)
 
-To repeat the resource measurements on Windows, run `py -3.12 ..\kairo\docs\benchmarks\measure_resources.py` from that same clean snapshot. Keeping the harness in the neighboring documentation checkout preserves the 780-file scan input. [Harness](docs/benchmarks/measure_resources.py) · [Test commands and outcomes](docs/benchmarks/checks.md)
+To reproduce the historical 780-file scan on Windows, follow the [benchmark setup](docs/benchmarks/checks.md#resource-measurements). The harness runs from a separate checkout so its files do not change the scan input. [Measurement script](docs/benchmarks/measure_resources.py)
 
 Additional reports cover SQLite savepoint recovery, JSON workflow transfer, and the first gauntlet's failed historical reproduction check. [Savepoint experiment](R42_REPORT.md) · [Workflow transfer](R43_REPORT.md) · [Gauntlet results](KAIRO_GAUNTLET_RUN.md)
 
