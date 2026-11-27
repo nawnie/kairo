@@ -60,3 +60,10 @@ py -3.12 -m unittest discover -s tests_r23 -q
 This repository contains the public-facing path/question layer and its tests.
 Private evaluation fixtures, historical experiment outputs, archives, and
 internal handoff material are intentionally not included.
+
+## License
+
+Kairo is source-available under the [Kairo Community Noncommercial License 1.0](LICENSE).
+Personal use, education, noncommercial research, and freely shared noncommercial development are permitted. Commercial use, monetization, and commercial integration require prior written authorization from the applicable copyright holders.
+
+Commercial licensing inquiries: https://github.com/nawnie
