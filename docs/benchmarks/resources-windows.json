@@ -1,0 +1,255 @@
+{
+  "measured_utc": "2026-11-27T04:25:26+00:00",
+  "commit": "f9f5efbf331c58934f5556a3f1941cee449b3347",
+  "python": "3.12.10",
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+  "logical_cpus": 20,
+  "installed_ram_gib": 32.0,
+  "repeats": 7,
+  "discarded_warmups_per_case": 1,
+  "medians": {
+    "python_startup": {
+      "wall_ms": 32.341,
+      "tree_cpu_ms": 15.625,
+      "cli_peak_working_set_mib_observed": 9.723,
+      "tree_peak_private_commit_mib": 5.516,
+      "processes": 1
+    },
+    "source_lookup": {
+      "wall_ms": 199.944,
+      "tree_cpu_ms": 171.875,
+      "cli_peak_working_set_mib_observed": 21.484,
+      "tree_peak_private_commit_mib": 15.988,
+      "processes": 1
+    },
+    "checkout_lookup": {
+      "wall_ms": 1689.95,
+      "tree_cpu_ms": 1640.625,
+      "cli_peak_working_set_mib_observed": 27.188,
+      "tree_peak_private_commit_mib": 22.723,
+      "processes": 1
+    },
+    "learn_switch": {
+      "wall_ms": 358.444,
+      "tree_cpu_ms": 296.875,
+      "cli_peak_working_set_mib_observed": 16.992,
+      "tree_peak_private_commit_mib": 18.422,
+      "processes": 5,
+      "learning_queries": 54
+    }
+  },
+  "samples": {
+    "python_startup": [
+      {
+        "wall_ms": 32.341,
+        "tree_cpu_ms": 15.625,
+        "cli_peak_working_set_mib_observed": 9.719,
+        "tree_peak_private_commit_mib": 5.516,
+        "processes": 1
+      },
+      {
+        "wall_ms": 35.04,
+        "tree_cpu_ms": 31.25,
+        "cli_peak_working_set_mib_observed": 9.734,
+        "tree_peak_private_commit_mib": 5.531,
+        "processes": 1
+      },
+      {
+        "wall_ms": 36.757,
+        "tree_cpu_ms": 46.875,
+        "cli_peak_working_set_mib_observed": 9.734,
+        "tree_peak_private_commit_mib": 5.516,
+        "processes": 1
+      },
+      {
+        "wall_ms": 32.768,
+        "tree_cpu_ms": 15.625,
+        "cli_peak_working_set_mib_observed": 9.719,
+        "tree_peak_private_commit_mib": 5.512,
+        "processes": 1
+      },
+      {
+        "wall_ms": 31.601,
+        "tree_cpu_ms": 31.25,
+        "cli_peak_working_set_mib_observed": 9.738,
+        "tree_peak_private_commit_mib": 5.523,
+        "processes": 1
+      },
+      {
+        "wall_ms": 32.153,
+        "tree_cpu_ms": 15.625,
+        "cli_peak_working_set_mib_observed": 9.723,
+        "tree_peak_private_commit_mib": 5.512,
+        "processes": 1
+      },
+      {
+        "wall_ms": 31.048,
+        "tree_cpu_ms": 15.625,
+        "cli_peak_working_set_mib_observed": 9.711,
+        "tree_peak_private_commit_mib": 5.512,
+        "processes": 1
+      }
+    ],
+    "source_lookup": [
+      {
+        "wall_ms": 187.004,
+        "tree_cpu_ms": 171.875,
+        "cli_peak_working_set_mib_observed": 21.484,
+        "tree_peak_private_commit_mib": 15.977,
+        "processes": 1
+      },
+      {
+        "wall_ms": 194.517,
+        "tree_cpu_ms": 187.5,
+        "cli_peak_working_set_mib_observed": 21.453,
+        "tree_peak_private_commit_mib": 15.836,
+        "processes": 1
+      },
+      {
+        "wall_ms": 379.415,
+        "tree_cpu_ms": 187.5,
+        "cli_peak_working_set_mib_observed": 21.555,
+        "tree_peak_private_commit_mib": 16.121,
+        "processes": 1
+      },
+      {
+        "wall_ms": 199.944,
+        "tree_cpu_ms": 171.875,
+        "cli_peak_working_set_mib_observed": 21.453,
+        "tree_peak_private_commit_mib": 15.836,
+        "processes": 1
+      },
+      {
+        "wall_ms": 230.211,
+        "tree_cpu_ms": 187.5,
+        "cli_peak_working_set_mib_observed": 21.508,
+        "tree_peak_private_commit_mib": 16.172,
+        "processes": 1
+      },
+      {
+        "wall_ms": 201.585,
+        "tree_cpu_ms": 156.25,
+        "cli_peak_working_set_mib_observed": 21.609,
+        "tree_peak_private_commit_mib": 15.988,
+        "processes": 1
+      },
+      {
+        "wall_ms": 192.334,
+        "tree_cpu_ms": 171.875,
+        "cli_peak_working_set_mib_observed": 21.418,
+        "tree_peak_private_commit_mib": 16.004,
+        "processes": 1
+      }
+    ],
+    "checkout_lookup": [
+      {
+        "wall_ms": 1681.687,
+        "tree_cpu_ms": 1671.875,
+        "cli_peak_working_set_mib_observed": 27.551,
+        "tree_peak_private_commit_mib": 23.027,
+        "processes": 1
+      },
+      {
+        "wall_ms": 1724.827,
+        "tree_cpu_ms": 1593.75,
+        "cli_peak_working_set_mib_observed": 27.113,
+        "tree_peak_private_commit_mib": 22.426,
+        "processes": 1
+      },
+      {
+        "wall_ms": 2098.979,
+        "tree_cpu_ms": 1734.375,
+        "cli_peak_working_set_mib_observed": 27.258,
+        "tree_peak_private_commit_mib": 22.645,
+        "processes": 1
+      },
+      {
+        "wall_ms": 1647.037,
+        "tree_cpu_ms": 1640.625,
+        "cli_peak_working_set_mib_observed": 27.188,
+        "tree_peak_private_commit_mib": 22.93,
+        "processes": 1
+      },
+      {
+        "wall_ms": 1708.576,
+        "tree_cpu_ms": 1593.75,
+        "cli_peak_working_set_mib_observed": 27.184,
+        "tree_peak_private_commit_mib": 22.723,
+        "processes": 1
+      },
+      {
+        "wall_ms": 1660.891,
+        "tree_cpu_ms": 1593.75,
+        "cli_peak_working_set_mib_observed": 26.695,
+        "tree_peak_private_commit_mib": 22.012,
+        "processes": 1
+      },
+      {
+        "wall_ms": 1689.95,
+        "tree_cpu_ms": 1640.625,
+        "cli_peak_working_set_mib_observed": 27.453,
+        "tree_peak_private_commit_mib": 22.84,
+        "processes": 1
+      }
+    ],
+    "learn_switch": [
+      {
+        "wall_ms": 348.65,
+        "tree_cpu_ms": 296.875,
+        "cli_peak_working_set_mib_observed": 17.012,
+        "tree_peak_private_commit_mib": 18.453,
+        "processes": 5,
+        "learning_queries": 54
+      },
+      {
+        "wall_ms": 408.535,
+        "tree_cpu_ms": 296.875,
+        "cli_peak_working_set_mib_observed": 16.945,
+        "tree_peak_private_commit_mib": 18.352,
+        "processes": 5,
+        "learning_queries": 54
+      },
+      {
+        "wall_ms": 356.143,
+        "tree_cpu_ms": 312.5,
+        "cli_peak_working_set_mib_observed": 17.039,
+        "tree_peak_private_commit_mib": 18.566,
+        "processes": 5,
+        "learning_queries": 54
+      },
+      {
+        "wall_ms": 366.496,
+        "tree_cpu_ms": 312.5,
+        "cli_peak_working_set_mib_observed": 16.992,
+        "tree_peak_private_commit_mib": 18.398,
+        "processes": 5,
+        "learning_queries": 54
+      },
+      {
+        "wall_ms": 363.048,
+        "tree_cpu_ms": 281.25,
+        "cli_peak_working_set_mib_observed": 16.969,
+        "tree_peak_private_commit_mib": 18.422,
+        "processes": 5,
+        "learning_queries": 54
+      },
+      {
+        "wall_ms": 349.127,
+        "tree_cpu_ms": 281.25,
+        "cli_peak_working_set_mib_observed": 16.867,
+        "tree_peak_private_commit_mib": 18.406,
+        "processes": 5,
+        "learning_queries": 54
+      },
+      {
+        "wall_ms": 358.444,
+        "tree_cpu_ms": 265.625,
+        "cli_peak_working_set_mib_observed": 17.047,
+        "tree_peak_private_commit_mib": 18.539,
+        "processes": 5,
+        "learning_queries": 54
+      }
+    ]
+  }
+}

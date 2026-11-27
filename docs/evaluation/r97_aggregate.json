@@ -1,0 +1,32 @@
+{
+  "experiment": "Expanded R97 exact finite-state comparison, v2",
+  "receipt": "R97_TTT_EXPANDED_SUITE_V2_RECEIPT_2026-09-24.json",
+  "receipt_sha256": "d57ee7e984e488b62981b71ddb09ad0d4ed2937289207a7ecf7a3bd927780a40",
+  "source_revision": "e295c894bf1db24729980066f97d6faeb4c86b8f",
+  "protocol_sha256": "4897fe27fe8dbb70fd88f48764d66f695592926d74905e2db4f679b3a7eb4d29",
+  "freeze_sha256": "541696c1d71fffc54e807b5b922cc8699ac40d45e1db6fa567dd5ba6976f2335",
+  "targets": 9,
+  "results": [
+    {
+      "learner": "Kairo R11 observation table",
+      "exact_models": 9,
+      "targets": 9,
+      "membership_queries": 429,
+      "input_symbols": 1976
+    },
+    {
+      "learner": "Kairo R97 discrimination tree",
+      "exact_models": 8,
+      "targets": 9,
+      "membership_queries": 259,
+      "input_symbols": 1156
+    },
+    {
+      "learner": "LearnLib TTT",
+      "exact_models": 9,
+      "targets": 9,
+      "membership_queries": 212,
+      "input_symbols": 778
+    }
+  ]
+}
