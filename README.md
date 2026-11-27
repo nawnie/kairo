@@ -9,6 +9,15 @@ structure, and abstain when the available evidence is not enough. The project
 is intentionally research-oriented: a successful bounded experiment is not a
 claim of general intelligence.
 
+## Source versions
+
+The default branch contains the public program-inspection and question-answering
+layer described below. A newer [research source snapshot](https://github.com/nawnie/kairo/tree/codex/kairo-latest-source-2026-11-26)
+contains additional experimental code and tests, including authority, assistant,
+and knowledge modules. The snapshot is research code and has not been validated
+as a complete runnable release. See its [snapshot notes](https://github.com/nawnie/kairo/blob/codex/kairo-latest-source-2026-11-26/SOURCE_SNAPSHOT_2026-11-26.md)
+for provenance and publication boundaries.
+
 ## Architecture comparison
 
 A source-backed comparison of Kairo, typical generative LLMs, and physical
