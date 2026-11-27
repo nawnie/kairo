@@ -1,0 +1,85 @@
+Kairo Community Noncommercial License 1.0
+
+Effective November 26, 2026
+Copyright (c) 2026 the Kairo copyright holders.
+All rights not expressly granted are reserved.
+
+1. Scope
+
+This license applies to the Kairo source code, documentation, tests, and other
+material distributed by its copyright holders under this license (the
+"Software"). Third-party material remains subject to its own applicable terms.
+
+2. Free noncommercial permission
+
+Subject to this license, the copyright holders grant any person or organization
+a worldwide, royalty-free, nonexclusive copyright license to use, run, copy,
+study, modify, and distribute the Software and copyright-derived versions of it,
+in source or executable form, solely for Noncommercial Purposes.
+
+Noncommercial Purposes include personal projects, education, independent
+research, experimentation, and freely shared community development, including
+contributions, forks, and integration into noncommercial projects.
+
+3. Commercial use requires permission
+
+A Commercial Purpose is a use primarily intended for, directed toward, or
+carried out in support of commercial advantage, business operations, or monetary
+compensation. Without separate prior written authorization from the applicable
+copyright holders, no permission is granted to use, modify, reproduce, or
+distribute the Software or copyright-derived versions for a Commercial Purpose.
+
+Examples include selling or licensing the Software or a derivative; using it
+in paid products, services, consulting, hosted applications, APIs, advertising-
+supported offerings, or subscriptions; and deploying it to support commercial
+business operations. Providing a product or service without a direct charge
+does not make its use noncommercial if it serves a Commercial Purpose.
+
+A salary, scholarship, or research grant alone does not make otherwise
+noncommercial education or research commercial, provided the work is not
+conducted to support a commercial product, service, or business advantage.
+
+Commercial licensing inquiries: https://github.com/nawnie
+
+4. Redistribution and modifications
+
+When distributing any covered material or a copyright-derived version, you must:
+
+(a) retain existing copyright, attribution, and license notices;
+(b) include a complete copy of this license;
+(c) identify material modifications in a reasonably accessible notice; and
+(d) preserve these terms for the covered material and copyright-derived portions.
+
+You may not grant downstream rights to commercially exploit covered material
+or remove its restrictions. Recipients receive their permission under this
+license directly from the applicable copyright holders. Independent works that
+are merely distributed alongside the Software are not subject to this license
+solely by reason of that distribution.
+
+5. Reserved rights
+
+No trademark rights, endorsement, or patent license is granted by this license.
+The copyright holders may offer separate commercial licenses. This license does
+not restrict rights independently granted under applicable law, including fair
+use, or under an earlier valid license for material received under that license.
+
+6. Termination
+
+Your permissions under this license terminate automatically if you violate its
+terms. Termination does not affect permissions of downstream recipients who
+remain in compliance. Reinstatement requires written authorization from the
+applicable copyright holders.
+
+7. Disclaimer
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE, AND NONINFRINGEMENT. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW,
+THE COPYRIGHT HOLDERS AND CONTRIBUTORS SHALL NOT BE LIABLE FOR ANY CLAIM,
+DAMAGES, OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE, WHETHER IN
+CONTRACT, TORT, OR OTHERWISE.
+
+8. Severability
+
+If a provision is unenforceable under applicable law, the remaining provisions
+remain in effect to the extent permitted by law.
